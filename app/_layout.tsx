@@ -1,6 +1,8 @@
 import { Stack, useRouter } from "expo-router";
 import { useEffect } from "react";
 
+import Constants from "expo-constants";
+
 import * as Notifications from "expo-notifications";
 import * as Device from "expo-device";
 
@@ -47,24 +49,33 @@ export default function Layout() {
   }, []);
 
   async function registerForPushNotificationsAsync() {
-    if (!Device.isDevice) return;
+  if (!Device.isDevice) return;
 
-    const { status } = await Notifications.requestPermissionsAsync();
+  const { status } = await Notifications.requestPermissionsAsync();
 
-    if (status !== "granted") return;
+  if (status !== "granted") return;
 
-    const token = (await Notifications.getExpoPushTokenAsync()).data;
+  const projectId =
+    Constants.expoConfig?.extra?.eas?.projectId;
 
-    const user = auth.currentUser;
+  const token = (
+    await Notifications.getExpoPushTokenAsync({
+      projectId,
+    })
+  ).data;
 
-    if (user) {
-      await setDoc(
-        doc(db, "users", user.uid),
-        { pushToken: token },
-        { merge: true },
-      );
-    }
+  console.log("TOKEN:", token);
+
+  const user = auth.currentUser;
+
+  if (user) {
+    await setDoc(
+      doc(db, "users", user.uid),
+      { pushToken: token },
+      { merge: true }
+    );
   }
+}
 
   return <Stack />;
 }
