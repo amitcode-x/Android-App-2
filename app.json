@@ -19,7 +19,7 @@
         "monochromeImage": "./assets/images/iconnn.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false,
+      "predictiveBackGestureEnabled": false,  
       "package": "com.amit.chatapp"
     },
     "web": {
