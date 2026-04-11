@@ -1,3 +1,6 @@
+
+
+
 import {
   View, TextInput, TouchableOpacity, Text,
   StyleSheet, Image, StatusBar, Alert, ActivityIndicator
